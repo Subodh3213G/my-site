@@ -1,0 +1,21 @@
+﻿name: Demo Workflow
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 24f1001676@ds.study.iitm.ac.in
+        run: echo "Hello! This workflow includes my email in the step name."
+
+      - name: Show current date
+        run: date
+
+      - name: List repo files
+        run: ls -lah
