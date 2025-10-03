@@ -1,0 +1,35 @@
+﻿name: Cache Demo Workflow
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  cache-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: prime-cache-536f5ca
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/my-deps
+          key: cache-536f5ca
+
+      - name: Install (simulate) dependencies
+        run: |
+          mkdir -p ~/.cache/my-deps
+          if [ -f ~/.cache/my-deps/deps.txt ]; then
+            echo "Deps already present, skipping install"
+            cat ~/.cache/my-deps/deps.txt
+          else
+            echo "Simulating install (this creates a file under the cache path)..."
+            sleep 3
+            echo "installed-dep-$(date +%s)" > ~/.cache/my-deps/deps.txt
+            echo "Wrote:"; cat ~/.cache/my-deps/deps.txt
+          fi
+
+      - name: Show cache result
+        run: echo "Cache result = ${{ steps.cache.outputs.cache-hit }}"
